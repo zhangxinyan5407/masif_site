@@ -1,0 +1,51 @@
+{
+  "formName": "MASIF_site 蛋白质结合位点预测（文件上传）",
+  "description": "上传您的 PDB 文件，选择要预测的链，系统将自动处理并生成结合位点预测结果",
+  "defaultValues": {
+    "chain_name": "A"
+  },
+  "fields": [
+    {
+      "name": "pdb_file",
+      "label": "PDB 文件上传",
+      "type": "file",
+      "description": "请上传 PDB 格式的蛋白质结构文件（支持 .pdb 或 .ent 格式）",
+      "accept": [".pdb", ".ent"],
+      "maxSize": 10485760,
+      "validation": {
+        "required": true,
+        "message": "必须上传一个 PDB 文件"
+      }
+    },
+    {
+      "name": "chain_name",
+      "label": "预测链名",
+      "type": "string",
+      "description": "请输入要预测的蛋白质链名（单个字符，例如：A, B, C 等）",
+      "placeholder": "A",
+      "validation": {
+        "required": true,
+        "minLength": 1,
+        "maxLength": 1,
+        "pattern": "^[A-Za-z0-9]$",
+        "message": "链名必须为单个字符（字母或数字）"
+      }
+    },
+    {
+      "name": "output_file",
+      "label": "输出文件名（可选）",
+      "type": "string",
+      "description": "自定义输出文件名（PLY 格式），留空将使用默认格式：原文件名_链名.ply",
+      "placeholder": "例如：my_protein_A.ply 或留空使用默认",
+      "validation": {
+        "required": false,
+        "pattern": "^.*\\.ply$|^$",
+        "message": "输出文件名应为 .ply 格式或留空"
+      }
+    },
+    {
+      "type": "info",
+      "content": "📌 **处理说明**\n1. 上传的 PDB 文件会被保存到工作目录\n2. 系统自动从文件名提取标识\n3. 处理完成后可以下载 PLY 格式的预测结果"
+    }
+  ]
+}

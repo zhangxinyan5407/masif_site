@@ -1,0 +1,15 @@
+{
+  "name": "masif_site_upload",
+  "display_name": "MASIF_site 蛋白质结合位点预测工具（文件上传版）",
+  "version": "1.0.18",
+  "visible": true,
+  "description": "上传 PDB 文件，通过 MASIF 算法预测蛋白质结合位点",
+  "type": "kit",
+  "tags": ["蛋白质结构", "生物信息学", "结合位点预测", "MASIF", "文件上传"],
+  "cover": "https://img.shields.io/badge/bioinformatics-upload-blue",
+  "runtime": {
+    "sif": "masif-site:1.0.0"
+  },
+  "author": "galileo",
+  "category": "生物信息学/蛋白质分析"
+}
